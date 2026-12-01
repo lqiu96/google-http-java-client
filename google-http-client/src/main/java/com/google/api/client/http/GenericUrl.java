@@ -367,8 +367,8 @@ public class GenericUrl extends GenericData {
   }
 
   /**
-   * Constructs the string representation of the URL, including the path specified by {@link
-   * #pathParts} and the query parameters specified by this generic URL.
+   * Constructs the string representation of the URL, including the path specified by {@code
+   * pathParts} and the query parameters specified by this generic URL.
    */
   public final String build() {
     return buildAuthority() + buildRelativeUrl();
@@ -502,10 +502,10 @@ public class GenericUrl extends GenericData {
   }
 
   /**
-   * Returns the raw encoded path computed from the {@link #pathParts}.
+   * Returns the raw encoded path computed from the {@code pathParts}.
    *
-   * @return raw encoded path computed from the {@link #pathParts} or {@code null} if {@link
-   *     #pathParts} is {@code null}
+   * @return raw encoded path computed from the {@code pathParts} or {@code null} if {@code
+   *     pathParts} is {@code null}
    */
   public String getRawPath() {
     List<String> pathParts = this.pathParts;
@@ -518,19 +518,19 @@ public class GenericUrl extends GenericData {
   }
 
   /**
-   * Sets the {@link #pathParts} from the given raw encoded path.
+   * Sets the {@code pathParts} from the given raw encoded path.
    *
-   * @param encodedPath raw encoded path or {@code null} to set {@link #pathParts} to {@code null}
+   * @param encodedPath raw encoded path or {@code null} to set {@code pathParts} to {@code null}
    */
   public void setRawPath(String encodedPath) {
     pathParts = toPathParts(encodedPath, verbatim);
   }
 
   /**
-   * Appends the given raw encoded path to the current {@link #pathParts}, setting field only if it
+   * Appends the given raw encoded path to the current {@code pathParts}, setting field only if it
    * is {@code null} or empty.
    *
-   * <p>The last part of the {@link #pathParts} is merged with the first part of the path parts
+   * <p>The last part of the {@code pathParts} is merged with the first part of the path parts
    * computed from the given encoded path. Thus, if the current raw encoded path is {@code "a"}, and
    * the given encoded path is {@code "b"}, then the resulting raw encoded path is {@code "ab"}.
    *

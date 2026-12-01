@@ -65,7 +65,8 @@ public class MockBackOff implements BackOff {
   }
 
   /**
-   * Sets the maximum number of tries before returning {@link #STOP} (defaults to {@code 10}).
+   * Sets the maximum number of tries before returning {@link BackOff#STOP} (defaults to {@code
+   * 10}).
    *
    * <p>Overriding is only supported for the purpose of calling the super implementation and
    * changing the return type, but nothing else.
@@ -76,7 +77,7 @@ public class MockBackOff implements BackOff {
     return this;
   }
 
-  /** Returns the maximum number of tries before returning {@link #STOP}. */
+  /** Returns the maximum number of tries before returning {@link BackOff#STOP}. */
   public final int getMaxTries() {
     return maxTries;
   }

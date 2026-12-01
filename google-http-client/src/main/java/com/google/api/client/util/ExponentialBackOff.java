@@ -123,7 +123,7 @@ public class ExponentialBackOff implements BackOff {
   /**
    * Creates an instance of ExponentialBackOffPolicy using default values.
    *
-   * <p>To override the defaults use {@link Builder}.
+   * <p>To override the defaults use {@link ExponentialBackOff.Builder}.
    *
    * <ul>
    *   <li>{@code initialIntervalMillis} defaults to {@link #DEFAULT_INITIAL_INTERVAL_MILLIS}
@@ -304,7 +304,7 @@ public class ExponentialBackOff implements BackOff {
 
     /**
      * Returns the initial retry interval in milliseconds. The default value is {@link
-     * #DEFAULT_INITIAL_INTERVAL_MILLIS}.
+     * ExponentialBackOff#DEFAULT_INITIAL_INTERVAL_MILLIS}.
      */
     public final int getInitialIntervalMillis() {
       return initialIntervalMillis;
@@ -312,7 +312,7 @@ public class ExponentialBackOff implements BackOff {
 
     /**
      * Sets the initial retry interval in milliseconds. The default value is {@link
-     * #DEFAULT_INITIAL_INTERVAL_MILLIS}. Must be {@code > 0}.
+     * ExponentialBackOff#DEFAULT_INITIAL_INTERVAL_MILLIS}. Must be {@code > 0}.
      *
      * <p>Overriding is only supported for the purpose of calling the super implementation and
      * changing the return type, but nothing else.
@@ -324,7 +324,7 @@ public class ExponentialBackOff implements BackOff {
 
     /**
      * Returns the randomization factor to use for creating a range around the retry interval. The
-     * default value is {@link #DEFAULT_RANDOMIZATION_FACTOR}.
+     * default value is {@link ExponentialBackOff#DEFAULT_RANDOMIZATION_FACTOR}.
      *
      * <p>A randomization factor of 0.5 results in a random period ranging between 50% below and 50%
      * above the retry interval.
@@ -338,8 +338,8 @@ public class ExponentialBackOff implements BackOff {
 
     /**
      * Sets the randomization factor to use for creating a range around the retry interval. The
-     * default value is {@link #DEFAULT_RANDOMIZATION_FACTOR}. Must fall in the range {@code 0 <=
-     * randomizationFactor < 1}.
+     * default value is {@link ExponentialBackOff#DEFAULT_RANDOMIZATION_FACTOR}. Must fall in the
+     * range {@code 0 <= randomizationFactor < 1}.
      *
      * <p>A randomization factor of 0.5 results in a random period ranging between 50% below and 50%
      * above the retry interval.
@@ -354,7 +354,7 @@ public class ExponentialBackOff implements BackOff {
 
     /**
      * Returns the value to multiply the current interval with for each retry attempt. The default
-     * value is {@link #DEFAULT_MULTIPLIER}.
+     * value is {@link ExponentialBackOff#DEFAULT_MULTIPLIER}.
      */
     public final double getMultiplier() {
       return multiplier;
@@ -362,7 +362,7 @@ public class ExponentialBackOff implements BackOff {
 
     /**
      * Sets the value to multiply the current interval with for each retry attempt. The default
-     * value is {@link #DEFAULT_MULTIPLIER}. Must be {@code >= 1}.
+     * value is {@link ExponentialBackOff#DEFAULT_MULTIPLIER}. Must be {@code >= 1}.
      *
      * <p>Overriding is only supported for the purpose of calling the super implementation and
      * changing the return type, but nothing else.
@@ -375,7 +375,7 @@ public class ExponentialBackOff implements BackOff {
     /**
      * Returns the maximum value of the back off period in milliseconds. Once the current interval
      * reaches this value it stops increasing. The default value is {@link
-     * #DEFAULT_MAX_INTERVAL_MILLIS}. Must be {@code >= initialInterval}.
+     * ExponentialBackOff#DEFAULT_MAX_INTERVAL_MILLIS}. Must be {@code >= initialInterval}.
      */
     public final int getMaxIntervalMillis() {
       return maxIntervalMillis;
@@ -384,7 +384,7 @@ public class ExponentialBackOff implements BackOff {
     /**
      * Sets the maximum value of the back off period in milliseconds. Once the current interval
      * reaches this value it stops increasing. The default value is {@link
-     * #DEFAULT_MAX_INTERVAL_MILLIS}.
+     * ExponentialBackOff#DEFAULT_MAX_INTERVAL_MILLIS}.
      *
      * <p>Overriding is only supported for the purpose of calling the super implementation and
      * changing the return type, but nothing else.
@@ -396,11 +396,12 @@ public class ExponentialBackOff implements BackOff {
 
     /**
      * Returns the maximum elapsed time in milliseconds. The default value is {@link
-     * #DEFAULT_MAX_ELAPSED_TIME_MILLIS}.
+     * ExponentialBackOff#DEFAULT_MAX_ELAPSED_TIME_MILLIS}.
      *
      * <p>If the time elapsed since an {@link ExponentialBackOff} instance is created goes past the
-     * max_elapsed_time then the method {@link #nextBackOffMillis()} starts returning {@link
-     * BackOff#STOP}. The elapsed time can be reset by calling {@link #reset()}.
+     * max_elapsed_time then the method {@link ExponentialBackOff#nextBackOffMillis()} starts
+     * returning {@link BackOff#STOP}. The elapsed time can be reset by calling {@link
+     * ExponentialBackOff#reset()}.
      */
     public final int getMaxElapsedTimeMillis() {
       return maxElapsedTimeMillis;
@@ -408,11 +409,12 @@ public class ExponentialBackOff implements BackOff {
 
     /**
      * Sets the maximum elapsed time in milliseconds. The default value is {@link
-     * #DEFAULT_MAX_ELAPSED_TIME_MILLIS}. Must be {@code > 0}.
+     * ExponentialBackOff#DEFAULT_MAX_ELAPSED_TIME_MILLIS}. Must be {@code > 0}.
      *
      * <p>If the time elapsed since an {@link ExponentialBackOff} instance is created goes past the
-     * max_elapsed_time then the method {@link #nextBackOffMillis()} starts returning {@link
-     * BackOff#STOP}. The elapsed time can be reset by calling {@link #reset()}.
+     * max_elapsed_time then the method {@link ExponentialBackOff#nextBackOffMillis()} starts
+     * returning {@link BackOff#STOP}. The elapsed time can be reset by calling {@link
+     * ExponentialBackOff#reset()}.
      *
      * <p>Overriding is only supported for the purpose of calling the super implementation and
      * changing the return type, but nothing else.

@@ -54,8 +54,8 @@ public abstract class AbstractHttpContent implements HttpContent {
   }
 
   /**
-   * Default implementation calls {@link #computeLength()} once and caches it for future
-   * invocations, but subclasses may override.
+   * Default implementation calls {@link AbstractHttpContent#computeLength()} once and caches it for
+   * future invocations, but subclasses may override.
    */
   public long getLength() throws IOException {
     if (computedLength == -1) {

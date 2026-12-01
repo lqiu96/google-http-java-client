@@ -1167,9 +1167,10 @@ public final class HttpRequest {
    * RFC2616 specification. On a redirect, it also removes the {@code "Authorization"} and all
    * {@code "If-*"} request headers.
    *
-   * <p>Upgrade warning: When handling a status code of 303, {@link #handleRedirect(int,
-   * HttpHeaders)} now correctly removes any content from the body of the new request, as GET
-   * requests should not have content. It did not do this in prior version 1.16.
+   * <p>Upgrade warning: When handling a status code of 303, {@link
+   * HttpRequest#handleRedirect(int,HttpHeaders)} now correctly removes any content from the body of
+   * the new request, as GET requests should not have content. It did not do this in prior version
+   * 1.16.
    *
    * @return whether the redirect was successful
    * @since 1.11

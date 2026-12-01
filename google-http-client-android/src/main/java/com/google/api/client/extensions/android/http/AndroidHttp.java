@@ -46,7 +46,7 @@ public class AndroidHttp {
    * implementation bugs were fixed, and is now better supported than the Apache HTTP Client. There
    * is no guarantee that Apache HTTP transport will continue to work in future SDKs. Therefore,
    * this method uses {@link NetHttpTransport} for Gingerbread or higher, and otherwise {@link
-   * ApacheHttpTransport}.
+   * com.google.api.client.http.apache.ApacheHttpTransport ApacheHttpTransport}.
    */
   public static HttpTransport newCompatibleTransport() {
     return AndroidUtils.isMinimumSdkLevel(9) ? new NetHttpTransport() : new ApacheHttpTransport();

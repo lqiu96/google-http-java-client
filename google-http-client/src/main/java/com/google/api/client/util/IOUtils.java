@@ -54,7 +54,7 @@ public class IOUtils {
    *
    * @param inputStream source input stream
    * @param outputStream destination output stream
-   * @deprecated use {@link com.google.common.io.ByteStreams#copy(InputStream, OutputStream)}
+   * @deprecated use {@code com.google.common.io.ByteStreams.copy(InputStream, OutputStream)}
    */
   @Deprecated
   public static void copy(InputStream inputStream, OutputStream outputStream) throws IOException {
@@ -81,7 +81,7 @@ public class IOUtils {
    * @param inputStream source input stream
    * @param outputStream destination output stream
    * @param closeInputStream whether the input stream should be closed at the end of this method
-   * @deprecated use {@link com.google.common.io.ByteStreams#copy(InputStream, OutputStream)}
+   * @deprecated use {@code com.google.common.io.ByteStreams.copy(InputStream, OutputStream)}
    */
   @Deprecated
   public static void copy(

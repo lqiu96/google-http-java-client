@@ -40,7 +40,7 @@ public final class Objects {
   }
 
   /**
-   * Creates an instance of {@link ToStringHelper}.
+   * Creates an instance of {@link Objects.ToStringHelper}.
    *
    * <p>This is helpful for implementing {@link Object#toString()}. Specification by example:
    *
@@ -94,9 +94,9 @@ public final class Objects {
     }
 
     /**
-     * Configures the {@link ToStringHelper} so {@link #toString()} will ignore properties with null
-     * value. The order of calling this method, relative to the {@code add()}/{@code addValue()}
-     * methods, is not significant.
+     * Configures the {@link Objects.ToStringHelper} so {@link #toString()} will ignore properties
+     * with null value. The order of calling this method, relative to the {@code add()}/{@code
+     * addValue()} methods, is not significant.
      */
     public ToStringHelper omitNullValues() {
       omitNullValues = true;

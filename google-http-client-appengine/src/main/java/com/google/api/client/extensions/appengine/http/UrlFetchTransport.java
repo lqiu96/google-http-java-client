@@ -78,7 +78,7 @@ public final class UrlFetchTransport extends HttpTransport {
   /**
    * Constructor with the default fetch options.
    *
-   * <p>Use {@link Builder} to modify fetch options.
+   * <p>Use {@link UrlFetchTransport.Builder} to modify fetch options.
    */
   public UrlFetchTransport() {
     this(new Builder());

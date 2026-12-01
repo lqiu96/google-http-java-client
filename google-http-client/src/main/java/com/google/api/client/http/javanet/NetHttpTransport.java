@@ -98,7 +98,7 @@ public final class NetHttpTransport extends HttpTransport {
   /**
    * Constructor with the default behavior.
    *
-   * <p>Instead use {@link Builder} to modify behavior.
+   * <p>Instead use {@link NetHttpTransport.Builder} to modify behavior.
    */
   public NetHttpTransport() {
     this((ConnectionFactory) null, null, null, false);

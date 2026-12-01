@@ -27,7 +27,8 @@ import org.xmlpull.v1.XmlSerializer;
  * {@link Beta} <br>
  * Serializes Atom XML HTTP content based on the data key/value mapping object for an Atom entry.
  *
- * <p>Default value for {@link #getType()} is {@link Atom#MEDIA_TYPE}.
+ * <p>Default value for {@link com.google.api.client.http.AbstractHttpContent#getType()} is {@link
+ * Atom#MEDIA_TYPE}.
  *
  * <p>Sample usages:
  *

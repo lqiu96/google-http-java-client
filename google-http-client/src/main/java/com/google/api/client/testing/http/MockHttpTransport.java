@@ -90,8 +90,8 @@ public class MockHttpTransport extends HttpTransport {
   }
 
   /**
-   * Returns the {@link MockLowLevelHttpRequest} that is associated with this {@link Builder}, or
-   * {@code null} if no such instance exists.
+   * Returns the {@link MockLowLevelHttpRequest} that is associated with this {@link
+   * MockHttpTransport.Builder}, or {@code null} if no such instance exists.
    *
    * @since 1.18
    */
@@ -128,8 +128,8 @@ public class MockHttpTransport extends HttpTransport {
     MockLowLevelHttpResponse lowLevelHttpResponse;
 
     /**
-     * Constructs a new {@link Builder}. Note that this constructor was {@code protected} in version
-     * 1.17 and its predecessors, and was made {@code public} in version 1.18.
+     * Constructs a new {@link MockHttpTransport.Builder}. Note that this constructor was {@code
+     * protected} in version 1.17 and its predecessors, and was made {@code public} in version 1.18.
      */
     public Builder() {}
 
@@ -154,8 +154,9 @@ public class MockHttpTransport extends HttpTransport {
     }
 
     /**
-     * Sets the {@link MockLowLevelHttpRequest} that will be returned by {@link #buildRequest}, if
-     * non-{@code null}. If {@code null}, {@link #buildRequest} will create a new {@link
+     * Sets the {@link MockLowLevelHttpRequest} that will be returned by {@link
+     * MockHttpTransport#buildRequest(String,String)}, if non-{@code null}. If {@code null}, {@link
+     * MockHttpTransport#buildRequest(String,String)} will create a new {@link
      * MockLowLevelHttpRequest} arguments.
      *
      * <p>Note that the user can set a low level HTTP Request only if a low level HTTP response has
@@ -172,8 +173,8 @@ public class MockHttpTransport extends HttpTransport {
     }
 
     /**
-     * Returns the {@link MockLowLevelHttpRequest} that is associated with this {@link Builder}, or
-     * {@code null} if no such instance exists.
+     * Returns the {@link MockLowLevelHttpRequest} that is associated with this {@link
+     * MockHttpTransport.Builder}, or {@code null} if no such instance exists.
      *
      * @since 1.18
      */
@@ -183,9 +184,9 @@ public class MockHttpTransport extends HttpTransport {
 
     /**
      * Sets the {@link MockLowLevelHttpResponse} that will be the result when the {@link
-     * MockLowLevelHttpRequest} returned by {@link #buildRequest} is executed. Note that the
-     * response can be set only the caller has not provided a {@link MockLowLevelHttpRequest} via
-     * {@link #setLowLevelHttpRequest}.
+     * MockLowLevelHttpRequest} returned by {@link MockHttpTransport#buildRequest(String,String)} is
+     * executed. Note that the response can be set only the caller has not provided a {@link
+     * MockLowLevelHttpRequest} via {@link #setLowLevelHttpRequest}.
      *
      * @throws IllegalStateException if the caller has already set a {@link LowLevelHttpRequest} in
      *     this instance

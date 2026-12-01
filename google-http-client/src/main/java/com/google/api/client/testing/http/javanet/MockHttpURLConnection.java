@@ -111,7 +111,7 @@ public class MockHttpURLConnection extends HttpURLConnection {
     return super.getOutputStream();
   }
 
-  /** Returns whether {@link #doOutput} was called. */
+  /** Returns whether {@link #setDoOutput(boolean)} was called. */
   public final boolean doOutputCalled() {
     return doOutputCalled;
   }

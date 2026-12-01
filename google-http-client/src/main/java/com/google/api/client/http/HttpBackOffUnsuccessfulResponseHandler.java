@@ -71,18 +71,19 @@ public class HttpBackOffUnsuccessfulResponseHandler implements HttpUnsuccessfulR
   }
 
   /**
-   * Returns the {@link BackOffRequired} instance which determines if back-off is required based on
-   * an abnormal HTTP response.
+   * Returns the {@link HttpBackOffUnsuccessfulResponseHandler.BackOffRequired} instance which
+   * determines if back-off is required based on an abnormal HTTP response.
    */
   public final BackOffRequired getBackOffRequired() {
     return backOffRequired;
   }
 
   /**
-   * Sets the {@link BackOffRequired} instance which determines if back-off is required based on an
-   * abnormal HTTP response.
+   * Sets the {@link HttpBackOffUnsuccessfulResponseHandler.BackOffRequired} instance which
+   * determines if back-off is required based on an abnormal HTTP response.
    *
-   * <p>The default value is {@link BackOffRequired#ON_SERVER_ERROR}.
+   * <p>The default value is {@link
+   * HttpBackOffUnsuccessfulResponseHandler.BackOffRequired#ON_SERVER_ERROR}.
    *
    * <p>Overriding is only supported for the purpose of calling the super implementation and
    * changing the return type, but nothing else.

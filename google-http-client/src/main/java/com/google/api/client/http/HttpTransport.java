@@ -61,8 +61,9 @@ import java.util.logging.Logger;
  * check if a certain HTTP method is supported. Calling {@link #buildRequest()} on a method that is
  * not supported will result in an {@link IllegalArgumentException}.
  *
- * <p>Subclasses should override {@link #supportsMethod(String)} and {@link #buildRequest(String,
- * String)} to build requests and specify which HTTP methods are supported.
+ * <p>Subclasses should override {@link #supportsMethod(String)} and {@link
+ * HttpTransport#buildRequest(String,String)} to build requests and specify which HTTP methods are
+ * supported.
  *
  * @since 1.0
  * @author Yaniv Inbar

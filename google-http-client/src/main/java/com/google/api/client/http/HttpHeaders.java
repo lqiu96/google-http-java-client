@@ -808,7 +808,7 @@ public class HttpHeaders extends GenericData {
   }
 
   /**
-   * Sets the {@link #authorization} header as specified in <a
+   * Sets the {@code authorization} header as specified in <a
    * href="http://tools.ietf.org/html/rfc2617#section-2">Basic Authentication Scheme</a>.
    *
    * <p>Overriding is only supported for the purpose of calling the super implementation and

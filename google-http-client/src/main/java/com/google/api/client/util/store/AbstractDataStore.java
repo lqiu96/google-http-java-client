@@ -61,7 +61,8 @@ public abstract class AbstractDataStore<V extends Serializable> implements DataS
   /**
    * {@inheritDoc}
    *
-   * <p>Default implementation is to call {@link #get(String)} and check if it is {@code null}.
+   * <p>Default implementation is to call {@link DataStore#get(String)} and check if it is {@code
+   * null}.
    */
   public boolean containsKey(String key) throws IOException {
     return get(key) != null;
@@ -70,7 +71,8 @@ public abstract class AbstractDataStore<V extends Serializable> implements DataS
   /**
    * {@inheritDoc}
    *
-   * <p>Default implementation is to call {@link Collection#contains(Object)} on {@link #values()}.
+   * <p>Default implementation is to call {@link Collection#contains(Object)} on {@link
+   * DataStore#values()}.
    */
   public boolean containsValue(V value) throws IOException {
     return values().contains(value);
@@ -88,7 +90,7 @@ public abstract class AbstractDataStore<V extends Serializable> implements DataS
   /**
    * {@inheritDoc}
    *
-   * <p>Default implementation is to call {@link Set#size()} on {@link #keySet()}.
+   * <p>Default implementation is to call {@link Set#size()} on {@link DataStore#keySet()}.
    */
   public int size() throws IOException {
     return keySet().size();

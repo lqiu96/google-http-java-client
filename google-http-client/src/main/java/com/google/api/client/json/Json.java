@@ -25,8 +25,9 @@ public class Json {
   /**
    * {@code "application/json; charset=utf-8"} media type used as a default for JSON parsing.
    *
-   * <p>Use {@link com.google.api.client.http.HttpMediaType#equalsIgnoreParameters} for comparing
-   * media types.
+   * <p>Use {@link
+   * com.google.api.client.http.HttpMediaType#equalsIgnoreParameters(java.lang.String,java.lang.String)}
+   * for comparing media types.
    *
    * @since 1.10
    */

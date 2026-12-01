@@ -34,7 +34,7 @@ import java.util.UUID;
  *
  * <p>By default the media type is {@code "multipart/related; boundary=__END_OF_PART__<random
  * UUID>__"}, but this may be customized by calling {@link #setMediaType(HttpMediaType)}, {@link
- * #getMediaType()}, or {@link #setBoundary(String)}.
+ * AbstractHttpContent#getMediaType()}, or {@link #setBoundary(String)}.
  *
  * <p>Implementation is not thread-safe.
  *

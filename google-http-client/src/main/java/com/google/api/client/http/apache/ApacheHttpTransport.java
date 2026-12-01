@@ -86,7 +86,7 @@ public final class ApacheHttpTransport extends HttpTransport {
   /**
    * Constructor that uses {@link #newDefaultHttpClient()} for the Apache HTTP client.
    *
-   * <p>Use {@link Builder} to modify HTTP client options.
+   * <p>Use {@link ApacheHttpTransport.Builder} to modify HTTP client options.
    *
    * @since 1.3
    */
@@ -110,7 +110,8 @@ public final class ApacheHttpTransport extends HttpTransport {
    *       HttpRequest#getReadTimeout()}.
    * </ul>
    *
-   * <p>Use {@link Builder} for a more user-friendly way to modify the HTTP client options.
+   * <p>Use {@link ApacheHttpTransport.Builder} for a more user-friendly way to modify the HTTP
+   * client options.
    *
    * @param httpClient Apache HTTP client to use
    * @since 1.6

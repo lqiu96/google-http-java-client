@@ -131,7 +131,7 @@ public abstract class AbstractAtomFeedParser<T> {
   /**
    * Parse the next item in the feed and return a new parsed instance of the item type. If there is
    * no item to parse, it will return {@code null} and automatically close the parser (in which case
-   * there is no need to call {@link #close()}.
+   * there is no need to call {@link AbstractAtomFeedParser#close()}.
    *
    * @throws IOException I/O exception
    * @throws XmlPullParserException XML pull parser exception

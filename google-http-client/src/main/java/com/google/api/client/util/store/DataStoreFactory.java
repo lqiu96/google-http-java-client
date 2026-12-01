@@ -32,7 +32,7 @@ import java.io.Serializable;
  * Implementation should be thread-safe. Read the JavaDoc of the implementation for those details.
  *
  * @see MemoryDataStoreFactory
- * @see FileDataStoreFactory
+ * @see com.google.api.client.util.store.FileDataStoreFactory
  * @author Yaniv Inbar
  * @since 1.16
  */

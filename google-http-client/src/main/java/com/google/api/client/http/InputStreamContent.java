@@ -24,7 +24,8 @@ import java.io.OutputStream;
  * be re-opened and retried. If you have a stream that it is possible to recreate please create a
  * new subclass of {@link AbstractInputStreamContent}.
  *
- * <p>The input stream is guaranteed to be closed at the end of {@link #writeTo(OutputStream)}.
+ * <p>The input stream is guaranteed to be closed at the end of {@link
+ * AbstractInputStreamContent#writeTo(OutputStream)}.
  *
  * <p>Sample use with a URL:
  *

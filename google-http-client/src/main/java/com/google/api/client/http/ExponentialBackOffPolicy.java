@@ -146,16 +146,16 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
   }
 
   /**
-   * Gets the number of milliseconds to wait before retrying an HTTP request. If {@link #STOP} is
-   * returned, no retries should be made.
+   * Gets the number of milliseconds to wait before retrying an HTTP request. If {@link
+   * BackOffPolicy#STOP} is returned, no retries should be made.
    *
    * <p>This method calculates the next back off interval using the formula: randomized_interval =
    * retry_interval +/- (randomization_factor * retry_interval)
    *
    * <p>Subclasses may override if a different algorithm is required.
    *
-   * @return the number of milliseconds to wait when backing off requests, or {@link #STOP} if no
-   *     more retries should be made
+   * @return the number of milliseconds to wait when backing off requests, or {@link
+   *     BackOffPolicy#STOP} if no more retries should be made
    */
   public long getNextBackOffMillis() throws IOException {
     return exponentialBackOff.nextBackOffMillis();
@@ -244,7 +244,7 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
 
     /**
      * Returns the initial retry interval in milliseconds. The default value is {@link
-     * #DEFAULT_INITIAL_INTERVAL_MILLIS}.
+     * ExponentialBackOffPolicy#DEFAULT_INITIAL_INTERVAL_MILLIS}.
      */
     public final int getInitialIntervalMillis() {
       return exponentialBackOffBuilder.getInitialIntervalMillis();
@@ -252,7 +252,7 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
 
     /**
      * Sets the initial retry interval in milliseconds. The default value is {@link
-     * #DEFAULT_INITIAL_INTERVAL_MILLIS}. Must be {@code > 0}.
+     * ExponentialBackOffPolicy#DEFAULT_INITIAL_INTERVAL_MILLIS}. Must be {@code > 0}.
      *
      * <p>Overriding is only supported for the purpose of calling the super implementation and
      * changing the return type, but nothing else.
@@ -264,7 +264,7 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
 
     /**
      * Returns the randomization factor to use for creating a range around the retry interval. The
-     * default value is {@link #DEFAULT_RANDOMIZATION_FACTOR}.
+     * default value is {@link ExponentialBackOffPolicy#DEFAULT_RANDOMIZATION_FACTOR}.
      *
      * <p>A randomization factor of 0.5 results in a random period ranging between 50% below and 50%
      * above the retry interval.
@@ -278,8 +278,8 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
 
     /**
      * Sets the randomization factor to use for creating a range around the retry interval. The
-     * default value is {@link #DEFAULT_RANDOMIZATION_FACTOR}. Must fall in the range {@code 0 <=
-     * randomizationFactor < 1}.
+     * default value is {@link ExponentialBackOffPolicy#DEFAULT_RANDOMIZATION_FACTOR}. Must fall in
+     * the range {@code 0 <= randomizationFactor < 1}.
      *
      * <p>A randomization factor of 0.5 results in a random period ranging between 50% below and 50%
      * above the retry interval.
@@ -294,7 +294,7 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
 
     /**
      * Returns the value to multiply the current interval with for each retry attempt. The default
-     * value is {@link #DEFAULT_MULTIPLIER}.
+     * value is {@link ExponentialBackOffPolicy#DEFAULT_MULTIPLIER}.
      */
     public final double getMultiplier() {
       return exponentialBackOffBuilder.getMultiplier();
@@ -302,7 +302,7 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
 
     /**
      * Sets the value to multiply the current interval with for each retry attempt. The default
-     * value is {@link #DEFAULT_MULTIPLIER}. Must be {@code >= 1}.
+     * value is {@link ExponentialBackOffPolicy#DEFAULT_MULTIPLIER}. Must be {@code >= 1}.
      *
      * <p>Overriding is only supported for the purpose of calling the super implementation and
      * changing the return type, but nothing else.
@@ -315,7 +315,7 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
     /**
      * Returns the maximum value of the back off period in milliseconds. Once the current interval
      * reaches this value it stops increasing. The default value is {@link
-     * #DEFAULT_MAX_INTERVAL_MILLIS}. Must be {@code >= initialInterval}.
+     * ExponentialBackOffPolicy#DEFAULT_MAX_INTERVAL_MILLIS}. Must be {@code >= initialInterval}.
      */
     public final int getMaxIntervalMillis() {
       return exponentialBackOffBuilder.getMaxIntervalMillis();
@@ -324,7 +324,7 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
     /**
      * Sets the maximum value of the back off period in milliseconds. Once the current interval
      * reaches this value it stops increasing. The default value is {@link
-     * #DEFAULT_MAX_INTERVAL_MILLIS}.
+     * ExponentialBackOffPolicy#DEFAULT_MAX_INTERVAL_MILLIS}.
      *
      * <p>Overriding is only supported for the purpose of calling the super implementation and
      * changing the return type, but nothing else.
@@ -336,11 +336,12 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
 
     /**
      * Returns the maximum elapsed time in milliseconds. The default value is {@link
-     * #DEFAULT_MAX_ELAPSED_TIME_MILLIS}.
+     * ExponentialBackOffPolicy#DEFAULT_MAX_ELAPSED_TIME_MILLIS}.
      *
      * <p>If the time elapsed since an {@link ExponentialBackOffPolicy} instance is created goes
-     * past the max_elapsed_time then the method {@link #getNextBackOffMillis()} starts returning
-     * {@link BackOffPolicy#STOP}. The elapsed time can be reset by calling {@link #reset()}.
+     * past the max_elapsed_time then the method {@link
+     * ExponentialBackOffPolicy#getNextBackOffMillis()} starts returning {@link BackOffPolicy#STOP}.
+     * The elapsed time can be reset by calling {@link ExponentialBackOffPolicy#reset()}.
      */
     public final int getMaxElapsedTimeMillis() {
       return exponentialBackOffBuilder.getMaxElapsedTimeMillis();
@@ -348,11 +349,12 @@ public class ExponentialBackOffPolicy implements BackOffPolicy {
 
     /**
      * Sets the maximum elapsed time in milliseconds. The default value is {@link
-     * #DEFAULT_MAX_ELAPSED_TIME_MILLIS}. Must be {@code > 0}.
+     * ExponentialBackOffPolicy#DEFAULT_MAX_ELAPSED_TIME_MILLIS}. Must be {@code > 0}.
      *
      * <p>If the time elapsed since an {@link ExponentialBackOffPolicy} instance is created goes
-     * past the max_elapsed_time then the method {@link #getNextBackOffMillis()} starts returning
-     * {@link BackOffPolicy#STOP}. The elapsed time can be reset by calling {@link #reset()}.
+     * past the max_elapsed_time then the method {@link
+     * ExponentialBackOffPolicy#getNextBackOffMillis()} starts returning {@link BackOffPolicy#STOP}.
+     * The elapsed time can be reset by calling {@link ExponentialBackOffPolicy#reset()}.
      *
      * <p>Overriding is only supported for the purpose of calling the super implementation and
      * changing the return type, but nothing else.

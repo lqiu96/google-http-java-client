@@ -176,8 +176,8 @@ public class AbstractMemoryDataStore<V extends Serializable> extends AbstractDat
   }
 
   /**
-   * Persist the key-value map into storage at the end of {@link #set}, {@link #delete(String)}, and
-   * {@link #clear()}.
+   * Persist the key-value map into storage at the end of {@link #set(String, Serializable)}, {@link
+   * #delete(String)}, and {@link #clear()}.
    */
   @SuppressWarnings("unused")
   public void save() throws IOException {}

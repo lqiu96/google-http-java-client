@@ -62,7 +62,7 @@ public class FieldInfo {
    * Returns the field information for the given field.
    *
    * @param field field or {@code null} for {@code null} result
-   * @return field information or {@code null} if the field has no {@link #name} or for {@code null}
+   * @return field information or {@code null} if the field has no {@code name} or for {@code null}
    *     input
    */
   public static FieldInfo of(Field field) {
